@@ -35,7 +35,7 @@ git clone git@github.com:caiiiycuk/opencode.git ~/.opencode/config/opencode-caii
 
 | Skill | Что делает |
 |-------|-----------|
-| `openspec-ru` | Работа с OpenSpec на русском; при архивации change переводится на английский, чтобы `openspec/specs/` оставались английскими. `openspec/config.yaml` проекта не меняет. |
+| `openspec-ru` | Действует для схемы OpenSpec `adr` или по явному требованию использовать `openspec-ru` / OpenSpec Ru в промпте независимо от схемы. Артефакты пишутся на русском и переводятся на английский перед архивацией. Без явного запроса для другой, неуказанной или неизвестной схемы skill не применяется. `openspec/config.yaml` проекта не меняет. |
 
 ## Как добавить свой skill
 

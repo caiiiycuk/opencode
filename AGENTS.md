@@ -1,7 +1,7 @@
-- Talk to the user in Russian: replies, plans, explanations, OpenSpec artifacts.
+- Talk to the user in Russian: replies, plans, explanations.
 - Code, code comments, commit messages, PR titles and descriptions: English only.
 - Issues and all interactions with tracking systems (Jira, GitHub, and others): English only.
-- If the project has an `openspec/` directory, load the `openspec-ru` skill before any OpenSpec work.
+- Load and apply the `openspec-ru` skill when the selected OpenSpec schema is exactly `adr`. Also apply it when the prompt explicitly requests `openspec-ru` or OpenSpec Ru, regardless of the schema. Without an explicit request, do not apply it for other schemas or when the schema is unspecified or unknown.
 
 Missing dependencies: during any task, if a required component or dependency is not installed on the system, stop and ask the user for permission to install it or ask the user to install it themselves. Wait for the user's response before continuing. Do not install it without permission or try to recreate the environment in a test sandbox, Docker container, virtual machine, or any other substitute environment to work around the missing dependency.
 

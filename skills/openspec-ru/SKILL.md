@@ -1,13 +1,12 @@
 ---
 name: openspec-ru
 description: >-
-  Russian-language OpenSpec workflow. Use in any project that has an
-  `openspec/` directory, whenever the user runs an `/opsx:*` or `/openspec:*`
-  command, mentions OpenSpec, a change, proposal, spec, tasks, or asks to
-  archive (архивировать, заархивируй) a change. Work artifacts are written in
-  Russian; on archive the change is translated to English so that
-  `openspec/specs/` and `changes/archive/` stay English. Does not modify
-  `openspec/config.yaml`.
+  Russian-language OpenSpec workflow.
+  Use when the selected OpenSpec schema is exactly `adr` or the prompt explicitly requests `openspec-ru` or OpenSpec Ru.
+  An explicit request applies regardless of the schema, including an unspecified or unknown schema.
+  Otherwise, do not use for other schemas or when no schema is specified or confirmed.
+  Work artifacts use Russian. Translate artifacts to English before archive.
+  Does not modify `openspec/config.yaml`.
 license: MIT
 ---
 
@@ -17,6 +16,27 @@ license: MIT
 не менять — он коммитится в репозиторий и должен оставаться общим.
 
 ## Приоритет
+
+### Условие применения
+
+Если промпт явно требует использовать `openspec-ru` или OpenSpec Ru, применять skill независимо от схемы.
+Явный запрос действует и тогда, когда схема не указана или неизвестна.
+Простое упоминание skill без требования его использовать не активирует skill.
+
+Без явного запроса применять skill только тогда, когда выбранная схема OpenSpec называется ровно `adr`.
+В этом случае определять схему в порядке приоритета OpenSpec:
+
+1. Явный параметр `--schema` текущей команды.
+2. Поле `schema` в `.openspec.yaml` выбранного change.
+3. Поле `schema` в `openspec/config.yaml` выбранного проекта или store.
+
+Без явного запроса не применять правила skill, если схема другая, не указана или её не удалось определить.
+Продолжать стандартный workflow без перевода артефактов по правилам этого skill.
+Наличие `openspec/`, команды `/opsx:*`, просьба архивировать или упоминание ADR сами по себе не активируют skill.
+При bulk archive без явного запроса проверять схему каждого change отдельно.
+Не менять схему или конфигурацию проекта ради активации skill.
+
+### Язык проекта
 
 Если `openspec instructions ...` проекта явно задаёт язык в `context` —
 слушать проект. Иначе действуют правила ниже.
