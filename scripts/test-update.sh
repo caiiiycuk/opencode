@@ -19,13 +19,15 @@ run_updates() (
 )
 
 output="$(failures=0 run_updates)"
-[ "$(grep -c '^plugin add ' <<< "$output")" -eq 2 ]
-[ "$(grep -c '^plugin update ' <<< "$output")" -eq 2 ]
+[ "$(grep -c '^plugin add ' <<< "$output")" -eq 3 ]
+[ "$(grep -c '^plugin update ' <<< "$output")" -eq 3 ]
+grep -Fxq 'plugin add github:caiiiycuk/opencode-asd-ste100#main' <<< "$output"
+grep -Fxq 'plugin update github:caiiiycuk/opencode-asd-ste100#main' <<< "$output"
 ! grep -q '^sleep ' <<< "$output"
 
 output="$(failures=2 run_updates)"
-[ "$(grep -c '^plugin add ' <<< "$output")" -eq 2 ]
-[ "$(grep -c '^plugin update ' <<< "$output")" -eq 4 ]
+[ "$(grep -c '^plugin add ' <<< "$output")" -eq 3 ]
+[ "$(grep -c '^plugin update ' <<< "$output")" -eq 5 ]
 [ "$(grep -c '^sleep 1$' <<< "$output")" -eq 2 ]
 
 if output="$(failures=5 run_updates)"; then

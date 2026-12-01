@@ -1,12 +1,12 @@
 #!/usr/bin/env bash
-# Install or update opencode plugins: dcp, codegraph, ponytail, rtk.
+# Install or update opencode plugins: dcp, codegraph, ponytail, rtk, asd-ste100.
 set -euo pipefail
 
 OPENCODE_CONFIG="${XDG_CONFIG_HOME:-$HOME/.config}/opencode"
 REPO="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 
-# --- dcp + ponytail (npm plugins managed by opencode) ---
-for p in @tarquinen/opencode-dcp@latest @dietrichgebert/ponytail@latest; do
+# --- dcp + ponytail + asd-ste100 (plugins managed by opencode) ---
+for p in @tarquinen/opencode-dcp@latest @dietrichgebert/ponytail@latest github:caiiiycuk/opencode-asd-ste100#main; do
   opencode plugin add "$p"
   # SAFETY: The shared server may not have reloaded the config written by add yet.
   for attempt in 1 2 3 4 5; do
